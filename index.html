@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Basket | Fruit delivery in Bengaluru, order on WhatsApp</title>
+<meta name="description" content="Fresh Basket, Bengaluru. Choose your fruit, send the order on WhatsApp and pay cash on delivery. Phone +91 90271 69126.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='%23e8871e'/%3E%3Cpath d='M16 7c2-6 8-6 10-5-1 5-6 7-10 5z' fill='%231f4d36'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fbf4e4; --card:#fffdf7; --ink:#23241f; --leaf:#1f4d36; --tomato:#b3311f; --mango:#f6b932;
+  --line:#d9ccac; --muted:#5d5a4d;
+  --display:Georgia,"Times New Roman",serif; --text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--text)}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0 0 var(--s2)}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);color:var(--leaf)}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--leaf)}
+h3{font-size:1.15rem;margin:0}
+a{color:var(--leaf)}
+.wrap{max-width:75rem;margin:0 auto;padding:0 var(--s2)}
+.awning{height:2.2rem;background:repeating-linear-gradient(90deg,var(--tomato) 0 2.5rem,var(--card) 2.5rem 5rem);
+  -webkit-mask:radial-gradient(1.25rem at 50% 0,#000 98%,transparent) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.2rem) no-repeat;
+  mask:radial-gradient(1.25rem at 50% 0,#000 98%,transparent) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.2rem) no-repeat}
+header .bar{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center;padding-top:var(--s2)}
+.brand{font:bold 1.5rem var(--display);color:var(--leaf)}
+.hero{padding:var(--s4) 0 var(--s3)}
+.hero p{font-size:1.2rem;max-width:36rem;margin:0 0 var(--s3)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.btn,button{font:600 1rem var(--text);min-height:2.75rem;padding:.6rem 1.1rem;border-radius:.4rem;border:2px solid var(--leaf);background:var(--card);color:var(--leaf);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s1)}
+.btn.main,button.main{background:var(--leaf);color:#fff}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.steps{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:var(--s2) 0;border-block:2px dashed var(--line);list-style-position:inside;font-weight:600}
+.shop{display:grid;gap:var(--s4);padding-top:var(--s4)}
+@media(min-width:62rem){.shop{grid-template-columns:minmax(0,1fr) 23rem;align-items:start}}
+label{display:block;font-weight:600;margin-bottom:.25rem}
+input,textarea,select{width:100%;font:1rem var(--text);color:var(--ink);background:#fff;border:2px solid #8d8468;border-radius:.4rem;padding:.65rem}
+.filters{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s2) 0 var(--s3)}
+.filters button[aria-pressed="true"]{background:var(--leaf);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.75rem,1fr));gap:var(--s2)}
+.fruit{background:var(--card);border:1px solid var(--line);border-bottom:.45rem solid #b98d52;border-radius:.5rem;padding:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
+.fruit svg{width:100%;height:7rem}
+.tag{align-self:flex-start;background:var(--mango);font:bold 1.1rem var(--display);padding:.15rem .7rem .15rem 1.1rem;clip-path:polygon(.7rem 0,100% 0,100% 100%,.7rem 100%,0 50%)}
+.tag small{font:.85rem var(--text)}
+.fruit .control{margin-top:auto}
+.fruit .control>button{width:100%}
+.step{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+.step button{width:2.75rem;padding:0;font-size:1.3rem}
+.step b{min-width:2rem;text-align:center}
+.cart{background:var(--card);border:2px solid var(--leaf);border-radius:.6rem;padding:var(--s3) var(--s2)}
+.cart ul{list-style:none;margin:0;padding:0}
+.cart li{display:grid;grid-template-columns:1fr auto;gap:.25rem var(--s2);padding:var(--s2) 0;border-bottom:1px dashed var(--line)}
+.cart li .step{justify-content:flex-start}
+.total{display:flex;justify-content:space-between;font:bold 1.5rem var(--display);margin:var(--s2) 0 .25rem}
+.note{color:var(--muted);font-size:.92rem;margin:0 0 var(--s2)}
+form{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.error{color:var(--tomato);font-weight:600;margin:.25rem 0 0}
+[aria-invalid="true"]{border-color:var(--tomato)}
+#sent{background:#e7f0e3;border-radius:.4rem;padding:var(--s2);margin-top:var(--s2)}
+.info{margin-top:var(--s5);display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+footer{margin-top:var(--s5);background:var(--leaf);color:#fff;padding:var(--s4) 0 6.5rem}
+footer h2,footer a{color:#fff}
+footer .btn{background:var(--mango);border-color:var(--mango);color:var(--ink)}
+.dock{position:fixed;left:var(--s2);right:var(--s2);bottom:var(--s2);box-shadow:0 .3rem 1rem #0005}
+@media(min-width:62rem){.dock{display:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <span class="brand">Fresh Basket</span>
+    <a class="btn" href="tel:+919027169126">Call +91 90271 69126</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Fruit delivery in Bengaluru, ordered on WhatsApp</h1>
+    <p>Fill your basket, add your address and send the order to us. Pay in cash when it is delivered.</p>
+    <div class="actions">
+      <a class="btn main" href="#fruits">Choose fruit</a>
+      <a class="btn" href="https://wa.me/919027169126?text=Hello%20Fresh%20Basket%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </section>
+
+  <ol class="steps">
+    <li>Add fruit to your cart</li>
+    <li>Enter delivery details</li>
+    <li>Press send in WhatsApp</li>
+    <li>Pay cash on delivery</li>
+  </ol>
+
+  <noscript><p class="error">The cart needs JavaScript. You can still order by calling +91 90271 69126.</p></noscript>
+
+  <div class="shop">
+    <section id="fruits" aria-labelledby="fruits-title">
+      <h2 id="fruits-title">Pick your fruit</h2>
+      <label for="search">Search fruit</label>
+      <input id="search" type="search" placeholder="For example: banana" autocomplete="off">
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="grid"></div>
+      <p id="none" hidden>No fruit matches that. <button type="button" id="reset">Show all fruit</button></p>
+    </section>
+
+    <section class="cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title" tabindex="-1">Your cart</h2>
+      <p id="empty">Your cart is empty. Press “Add” on any fruit.</p>
+      <ul id="lines"></ul>
+      <div class="total"><span>Items total</span><span id="total">₹0</span></div>
+      <p class="note">Delivery charges, delivery areas, timing and the final price are confirmed on WhatsApp.</p>
+      <button type="button" id="clear" hidden>Empty cart</button>
+
+      <form id="order" novalidate>
+        <h3>Delivery details</h3>
+        <div><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="60" required></div>
+        <div><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" required></div>
+        <div><label for="address">Delivery address</label><textarea id="address" rows="3" autocomplete="street-address" maxlength="300" required></textarea></div>
+        <div><label for="area">Area in Bengaluru</label><input id="area" autocomplete="address-level3" maxlength="60" required></div>
+        <div><label for="note">Note (optional)</label><input id="note" maxlength="150"></div>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button class="main" type="submit">Send order on WhatsApp</button>
+        <p class="note">Payment: cash on delivery. Your details go into the WhatsApp message, which you check and send yourself.</p>
+      </form>
+      <div id="sent" role="status" hidden>
+        <p><strong>One more step:</strong> press send in WhatsApp. The order is not placed until you do.</p>
+        <a class="btn main" id="wa" target="_blank" rel="noopener">Open WhatsApp again</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="info" aria-label="Good to know">
+    <div><h2>Delivery</h2><p>We are in Bengaluru. Delivery charges, areas and hours are confirmed on WhatsApp.</p></div>
+    <div><h2>Payment</h2><p>Cash on delivery. You do not pay anything on this website.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Fresh Basket, Bengaluru</h2>
+    <p>Phone: <a href="tel:+919027169126">+91 90271 69126</a></p>
+    <a class="btn" href="#fruits">Choose fruit</a>
+  </div>
+</footer>
+
+<a class="btn main dock" id="dock" href="#cart" hidden></a>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(function(){
+"use strict";
+var WA = "919027169126", KEY = "freshbasket-cart", MAX = 20;
+
+/* Edit names and prices (in rupees) here. */
+var FRUITS = [
+  {id:"banana",      name:"Banana",      price:60,  unit:"dozen", cat:"Tropical"},
+  {id:"apple",       name:"Apple",       price:180, unit:"kg",    cat:"Apples and more"},
+  {id:"orange",      name:"Orange",      price:90,  unit:"kg",    cat:"Citrus"},
+  {id:"mosambi",     name:"Sweet lime (mosambi)", price:80, unit:"kg", cat:"Citrus"},
+  {id:"pomegranate", name:"Pomegranate", price:200, unit:"kg",    cat:"Apples and more"},
+  {id:"grapes",      name:"Grapes",      price:120, unit:"kg",    cat:"Apples and more"},
+  {id:"kiwi",        name:"Kiwi",        price:120, unit:"pack of 3", cat:"Apples and more"},
+  {id:"guava",       name:"Guava",       price:80,  unit:"kg",    cat:"Tropical"},
+  {id:"papaya",      name:"Papaya",      price:50,  unit:"kg",    cat:"Tropical"},
+  {id:"pineapple",   name:"Pineapple",   price:70,  unit:"piece", cat:"Tropical"},
+  {id:"watermelon",  name:"Watermelon",  price:30,  unit:"kg",    cat:"Tropical"},
+  {id:"sapota",      name:"Sapota (chikoo)", price:70, unit:"kg", cat:"Tropical"}
+];
+
+function c(x,y,r,f){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';}
+function e(x,y,rx,ry,f){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>';}
+function p(d,f,s,w){return '<path d="'+d+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round"':'')+'/>';}
+var leaf = p("M62 20Q74 4 90 10Q80 26 62 20Z","#3f7d3a");
+var stem = p("M60 28Q58 16 64 10","none","#6b4a26",4);
+
+var ART = {
+  banana: p("M22 30Q34 78 100 62Q96 82 66 86Q26 86 14 36Z","#f4cd3f","#a9822a",2)+p("M36 24Q52 62 106 46Q102 66 76 68Q42 68 28 28Z","#f9db5c","#a9822a",2)+p("M14 36L22 30M28 28L36 24","none","#6b4a26",5),
+  apple: p("M60 30C40 16 20 32 24 56C28 80 46 94 60 86C74 94 92 80 96 56C100 32 80 16 60 30Z","#c6362b")+e(40,46,6,11,"#e4766a")+stem+leaf,
+  orange: c(60,56,36,"#ee8a1d")+e(46,42,9,6,"#f8b45c")+c(60,24,4,"#6b4a26")+leaf,
+  mosambi: c(44,56,30,"#b9c64a")+c(82,62,26,"#f0d96a")+c(82,62,21,"#fbefb0")+p("M82 41V83M61 62H103M67 47L97 77M97 47L67 77","none","#d8bd45",2)+e(34,44,8,5,"#d7e08a"),
+  pomegranate: c(60,58,34,"#a8233a")+p("M46 28L48 12L56 20L60 10L65 20L73 12L74 28Z","#a8233a")+e(46,46,7,11,"#cf5a6b"),
+  grapes: [[42,36],[60,34],[78,37],[50,50],[69,51],[42,62],[60,65],[78,59],[51,77],[69,76],[60,89]].map(function(g){return c(g[0],g[1],10,"#6d3a86")+c(g[0]-3,g[1]-3,2.5,"#b18ac4");}).join("")+p("M60 28V8","none","#6b4a26",4)+leaf,
+  kiwi: e(40,54,27,32,"#8a6436")+c(78,60,31,"#8a6436")+c(78,60,27,"#8fbb3c")+c(78,60,9,"#f3efc8")+[[78,44],[89,49],[94,60],[89,71],[78,76],[67,71],[62,60],[67,49]].map(function(s){return c(s[0],s[1],2,"#23241f");}).join(""),
+  guava: p("M60 22C46 24 46 38 34 48C16 66 30 92 60 92C90 92 104 66 86 48C74 38 74 24 60 22Z","#9dbb45")+e(44,62,7,12,"#c6da7c")+stem+leaf,
+  papaya: p("M20 50C20 26 48 30 66 24C96 14 112 40 104 62C94 88 62 80 46 82C28 84 20 70 20 50Z","#e9a22b")+p("M30 52C30 36 52 42 68 36C90 28 100 44 94 60C86 76 62 68 48 70C36 72 30 66 30 52Z","#f2713a")+e(66,53,19,9,"#b84a22")+[[54,52],[62,49],[70,55],[78,50],[64,57]].map(function(s){return c(s[0],s[1],3,"#2e251c");}).join(""),
+  pineapple: p("M60 36L40 8L56 18L60 2L66 18L82 8Z","#3f7d3a")+e(60,65,26,33,"#e6a324")+p("M40 47L80 87M50 37L86 73M35 62L66 94M80 47L40 87M70 37L34 73M85 62L54 94","none","#8d5d12",2),
+  watermelon: p("M8 38H112C108 72 88 92 60 92S12 72 8 38Z","#2f6b37")+p("M15 38H105C101 68 84 83 60 83S19 68 15 38Z","#e9f0c8")+p("M21 38H99C95 63 80 76 60 76S25 63 21 38Z","#d8404a")+[[40,48],[60,46],[80,48],[50,62],[70,62]].map(function(s){return e(s[0],s[1],2.5,4,"#23241f");}).join(""),
+  sapota: e(40,54,28,31,"#8c5a32")+c(79,62,29,"#a56f42")+c(79,62,23,"#d89a62")+e(73,62,4,10,"#33200f")+e(86,62,4,10,"#33200f")+e(30,44,6,9,"#b07a4c")+p("M40 23Q40 14 46 10","none","#6b4a26",4)
+};
+
+var byId = {};
+FRUITS.forEach(function(f){byId[f.id]=f;});
+function $(id){return document.getElementById(id);}
+function money(n){return "₹"+n.toLocaleString("en-IN");}
+
+var cart = {};
+function load(){
+  var clean = {};
+  try{
+    var saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    Object.keys(saved).forEach(function(id){
+      var q = saved[id];
+      if(byId.hasOwnProperty(id) && q===Math.floor(q) && q>0 && q<=MAX) clean[id]=q;
+    });
+  }catch(err){}
+  return clean;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(err){}}
+function total(){return Object.keys(cart).reduce(function(t,id){return t+cart[id]*byId[id].price;},0);}
+
+function stepper(f,where){
+  var q = cart[f.id]||0;
+  return '<div class="step"><button type="button" data-id="'+f.id+'" data-d="-1" data-key="'+where+f.id+'-" aria-label="Less '+f.name+'">−</button>'+
+    '<b>'+q+'</b><button type="button" data-id="'+f.id+'" data-d="1" data-key="'+where+f.id+'+" aria-label="More '+f.name+'"'+(q>=MAX?' disabled':'')+'>+</button></div>';
+}
+function control(f){
+  return cart[f.id] ? stepper(f,"card") :
+    '<button type="button" class="main" data-id="'+f.id+'" data-d="1" data-key="card'+f.id+'+" aria-label="Add '+f.name+'">Add</button>';
+}
+
+$("grid").innerHTML = FRUITS.map(function(f){
+  return '<article class="fruit" data-fruit="'+f.id+'"><svg viewBox="0 0 120 100" aria-hidden="true">'+ART[f.id]+'</svg>'+
+    '<h3>'+f.name+'</h3><span class="tag">'+money(f.price)+' <small>/ '+f.unit+'</small></span><div class="control"></div></article>';
+}).join("");
+
+function render(){
+  var focused = document.activeElement && document.activeElement.getAttribute("data-key");
+  FRUITS.forEach(function(f){
+    document.querySelector('[data-fruit="'+f.id+'"] .control').innerHTML = control(f);
+  });
+  var chosen = FRUITS.filter(function(f){return cart[f.id];});
+  $("lines").innerHTML = chosen.map(function(f){
+    return '<li><strong>'+f.name+'</strong><strong>'+money(cart[f.id]*f.price)+'</strong>'+
+      '<span class="note">'+money(f.price)+' / '+f.unit+'</span><span></span>'+stepper(f,"cart")+'</li>';
+  }).join("");
+  $("empty").hidden = chosen.length>0;
+  $("clear").hidden = chosen.length===0;
+  $("total").textContent = money(total());
+  $("dock").hidden = chosen.length===0;
+  $("dock").textContent = "View cart ("+chosen.length+(chosen.length===1?" fruit":" fruits")+"), "+money(total());
+  $("sent").hidden = true;
+  if(focused){
+    var el = document.querySelector('[data-key="'+focused+'"]');
+    if(!el || el.disabled) el = document.querySelector('[data-key="'+focused.slice(0,-1)+(focused.slice(-1)==="+"?"-":"+")+'"]');
+    if(!el) el = $("cart-title");
+    el.focus({preventScroll:true});
+  }
+}
+
+document.addEventListener("click",function(ev){
+  var b = ev.target.closest("button[data-id]");
+  if(!b) return;
+  var id = b.getAttribute("data-id");
+  var q = Math.min(MAX,(cart[id]||0)+Number(b.getAttribute("data-d")));
+  if(q>0) cart[id]=q; else delete cart[id];
+  save(); render();
+  $("form-error").hidden = true;
+  $("live").textContent = byId[id].name+": "+(q>0?q:0)+" in cart. Total "+money(total());
+});
+$("clear").addEventListener("click",function(){
+  cart={}; save(); render(); $("cart-title").focus();
+});
+
+var category = "All";
+var cats = ["All"];
+FRUITS.forEach(function(f){if(cats.indexOf(f.cat)<0) cats.push(f.cat);});
+$("filters").innerHTML = cats.map(function(n){
+  return '<button type="button" data-cat="'+n+'" aria-pressed="'+(n==="All")+'">'+n+'</button>';
+}).join("");
+function filter(){
+  var term = $("search").value.trim().toLowerCase(), shown = 0;
+  FRUITS.forEach(function(f){
+    var ok = (category==="All"||f.cat===category) && f.name.toLowerCase().indexOf(term)>-1;
+    document.querySelector('[data-fruit="'+f.id+'"]').hidden = !ok;
+    if(ok) shown++;
+  });
+  $("none").hidden = shown>0;
+  Array.prototype.forEach.call($("filters").children,function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-cat")===category);
+  });
+}
+$("search").addEventListener("input",filter);
+$("filters").addEventListener("click",function(ev){
+  var b = ev.target.closest("button");
+  if(b){category=b.getAttribute("data-cat"); filter();}
+});
+$("reset").addEventListener("click",function(){
+  category="All"; $("search").value=""; filter(); $("search").focus();
+});
+
+function value(id){return $(id).value.trim();}
+function mobile(text){
+  var d = text.replace(/[\s()-]/g,"");
+  var m = d.match(/^(?:\+91|91|0)?([6-9]\d{9})$/);
+  return m ? m[1] : null;
+}
+function fail(message,id){
+  $("form-error").textContent = message;
+  $("form-error").hidden = false;
+  $("sent").hidden = true;
+  if(id){$(id).setAttribute("aria-invalid","true"); $(id).focus();}
+}
+$("order").addEventListener("input",function(ev){
+  ev.target.removeAttribute("aria-invalid");
+  $("form-error").hidden = true;
+  $("sent").hidden = true;
+});
+$("order").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  ["name","phone","address","area"].forEach(function(id){$(id).removeAttribute("aria-invalid");});
+  if(!Object.keys(cart).length) return fail("Your cart is empty. Add at least one fruit first.");
+  if(!value("name")) return fail("Please enter your name.","name");
+  if(!mobile(value("phone"))) return fail("Please enter a 10-digit Indian mobile number.","phone");
+  if(!value("address")) return fail("Please enter your delivery address.","address");
+  if(!value("area")) return fail("Please enter your area in Bengaluru.","area");
+  $("form-error").hidden = true;
+
+  var items = FRUITS.filter(function(f){return cart[f.id];}).map(function(f){
+    return "- "+f.name+": "+cart[f.id]+" x "+f.unit+" @ "+money(f.price)+" = "+money(cart[f.id]*f.price);
+  });
+  var lines = ["Hello Fresh Basket, I would like to order:",""].concat(items,[
+    "","Items total: "+money(total()),"Payment: Cash on delivery","",
+    "Name: "+value("name"),
+    "Mobile: "+mobile(value("phone")),
+    "Address: "+value("address"),
+    "Area: "+value("area")+", Bengaluru"
+  ]);
+  if(value("note")) lines.push("Note: "+value("note"));
+  lines.push("","Please confirm the price, delivery charge and delivery time.");
+
+  var url = "https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
+  $("wa").href = url;
+  $("sent").hidden = false;
+  window.open(url,"_blank","noopener");
+});
+
+window.addEventListener("storage",function(ev){if(ev.key===KEY){cart=load(); render();}});
+cart = load();
+render();
+})();
+</script>
+</body>
+</html>
